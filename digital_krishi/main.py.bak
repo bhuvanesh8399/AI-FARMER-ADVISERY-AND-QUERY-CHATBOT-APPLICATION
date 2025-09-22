@@ -1,0 +1,243 @@
+import os
+import asyncio
+import whisper
+import tempfile
+import json
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from pydantic import BaseModel
+from contextlib import asynccontextmanager
+from fastapi.responses import StreamingResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
+from difflib import get_close_matches
+
+# Import our core AI logic
+from core.qa_chain import create_qa_chain
+
+# load .env if present
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    # dotenv not required; environment variables may already be set
+    pass
+
+# --- Global State & Constants ---
+ml_models = {}
+favicon_path = 'static/favicon.ico'
+
+# --- FAQ: load once at module import time (if present) ---
+FAQ_PATH = Path("data/kerala-agri-faq.json")
+if FAQ_PATH.exists():
+    try:
+        with FAQ_PATH.open("r", encoding="utf-8") as f:
+            FAQ_LIST = json.load(f)
+            # Precompute English questions list for quick matching
+            FAQ_QUESTIONS = [q.get("question", "") for q in FAQ_LIST]
+    except Exception as e:
+        print(f"Warning: failed to load FAQ JSON: {e}")
+        FAQ_LIST = []
+        FAQ_QUESTIONS = []
+else:
+    FAQ_LIST = []
+    FAQ_QUESTIONS = []
+
+def faq_lookup(query: str, cutoff: float = 0.6):
+    """
+    Simple fuzzy lookup over the loaded FAQ items.
+    Returns the FAQ dict if a close match is found, else None.
+    """
+    if not FAQ_LIST:
+        return None
+    # quick exact match (case-insensitive)
+    q_lower = query.strip().lower()
+    for item in FAQ_LIST:
+        if item.get("question","").strip().lower() == q_lower:
+            return item
+    # fuzzy match on english question text
+    matches = get_close_matches(query, FAQ_QUESTIONS, n=1, cutoff=cutoff)
+    if matches:
+        matched_q = matches[0]
+        idx = FAQ_QUESTIONS.index(matched_q)
+        return FAQ_LIST[idx]
+    return None
+
+# --- Lifespan Manager for Startup/Shutdown ---
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Handles startup events. Loads all necessary AI models only once.
+    """
+    print("--- Server starting up... ---")
+    
+    # Check for the Google API key for the RAG chain (qa_chain.py expects it)
+    if "GOOGLE_API_KEY" not in os.environ:
+        # warn but continue: QA chain creation will raise if required
+        print("WARNING: GOOGLE_API_KEY not found in environment. QA chain (Google GenAI) may fail to initialize.")
+        
+    # Build/load QA Chain (this may raise if vectorstore missing or API keys wrong)
+    try:
+        print("Loading RAG QA Chain...")
+        ml_models["qa_chain"] = create_qa_chain()
+        print("--- RAG QA Chain loaded successfully. ---")
+    except Exception as e:
+        print(f"Error creating qa_chain during startup: {e}")
+        # keep going: we may still want to use FAQ-only responses
+        ml_models["qa_chain"] = None
+
+    # Load Whisper STT model (optional heavy model)
+    try:
+        print("Loading Whisper STT Model... (This may take a moment on first run)")
+        ml_models["whisper_model"] = whisper.load_model("base")
+        print("--- Whisper STT Model loaded successfully. Server is ready. ---")
+    except Exception as e:
+        print(f"Warning: Whisper model failed to load at startup: {e}")
+        ml_models["whisper_model"] = None
+
+    yield
+
+    # Shutdown cleanup
+    print("--- Server shutting down... ---")
+    ml_models.clear()
+
+# --- Initialize FastAPI App ---
+app = FastAPI(
+    lifespan=lifespan,
+    title="Krishi Sahayi AI API",
+    description="An AI-powered advisory system for farmers in Kerala."
+)
+
+# --- CORS (Cross-Origin Resource Sharing) Middleware ---
+origins = [
+    "http://localhost",
+    "http://localhost:5173",  # Default port for Vite React apps
+    "http://localhost:3000",  # Default port for Create React App
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# --- Mount Static Files ---
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# --- Pydantic Models ---
+class Query(BaseModel):
+    question: str
+
+# --- API Endpoints ---
+
+@app.get('/favicon.ico', include_in_schema=False)
+async def favicon():
+    if os.path.exists(favicon_path):
+        return FileResponse(favicon_path)
+    return {"error": "Favicon not found"}, 404
+
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Krishi Sahayi AI API"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "faq_loaded": bool(FAQ_LIST)}
+
+@app.post("/speech-to-text")
+async def speech_to_text(file: UploadFile = File(...)):
+    """
+    Receives an audio file and transcribes it to text using the local Whisper model.
+    Uses a local 'temp_audio' folder to avoid Windows permission errors.
+    """
+    if not ml_models.get("whisper_model"):
+        raise HTTPException(status_code=503, detail="Whisper model is not loaded.")
+    
+    # Define a local directory for our temporary files
+    temp_dir = Path("temp_audio")
+    temp_dir.mkdir(exist_ok=True)
+    temp_file_path = temp_dir / file.filename
+
+    try:
+        # Save the uploaded file to our local temp folder
+        with open(temp_file_path, "wb") as buffer:
+            buffer.write(await file.read())
+
+        # Transcribe the audio file using Whisper
+        model = ml_models["whisper_model"]
+        # If you want Malayalam forced, set language='ml' as before; leaving autodetect may be better
+        result = model.transcribe(str(temp_file_path), language="ml")
+        
+        transcript = result.get("text", "")
+        return {"transcript": transcript}
+
+    except Exception as e:
+        print(f"Error during Whisper transcription: {e}")
+        raise HTTPException(status_code=500, detail="Failed to transcribe audio.")
+    
+    finally:
+        # Clean up the temporary file after we're done
+        if temp_file_path.exists():
+            temp_file_path.unlink()
+
+@app.post("/ask")
+async def ask_question(query: Query):
+    """
+    Receives a text question and returns a full answer from the FAQ (fast) or the RAG chain (fallback).
+    """
+    # 1) FAQ-first deterministic hit
+    faq_hit = faq_lookup(query.question)
+    if faq_hit:
+        response = {
+            "question": query.question,
+            "answer": faq_hit.get("answer"),
+            "malayalam_answer": faq_hit.get("malayalam_answer"),
+            "source": faq_hit.get("source"),
+            "via": "faq"
+        }
+        return response
+
+    # 2) fallback to qa_chain (if available)
+    qa_chain = ml_models.get("qa_chain")
+    if not qa_chain:
+        raise HTTPException(status_code=503, detail="QA Chain not available. Please build the vector store and ensure environment keys are set.")
+
+    try:
+        # Use asyncio.to_thread to avoid blocking the event loop
+        result = await asyncio.to_thread(qa_chain.invoke, {"query": query.question})
+        response = {
+            "question": query.question,
+            "answer": result.get("result", "No answer found."),
+            "sources": [
+                {
+                    "source": os.path.basename(doc.metadata.get('source', 'Unknown')),
+                    "page": doc.metadata.get('page', 'N/A')
+                } for doc in result.get("source_documents", [])
+            ],
+            "via": "rag"
+        }
+        return response
+    except Exception as e:
+        print(f"Error during QA invocation: {e}")
+        raise HTTPException(status_code=500, detail="Failed to process the query.")
+
+@app.post("/ask_stream")
+async def ask_question_stream(query: Query):
+    """
+    Streams the AI's answer back token-by-token.
+    """
+    qa_chain = ml_models.get("qa_chain")
+    if not qa_chain:
+        raise HTTPException(status_code=503, detail="QA Chain is not loaded or ready.")
+
+    async def stream_generator():
+        try:
+            async for chunk in qa_chain.astream({"query": query.question}):
+                if "result" in chunk:
+                    yield chunk["result"]
+        except Exception as e:
+            print(f"Error during stream generation: {e}")
+            yield "Sorry, an error occurred while generating the response."
+
+    return StreamingResponse(stream_generator(), media_type="text/plain")

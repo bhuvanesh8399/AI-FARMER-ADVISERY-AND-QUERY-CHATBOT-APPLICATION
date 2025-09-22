@@ -1,0 +1,14 @@
+﻿[
+  {
+    "id": 1,
+    "category": "banana_diseases",
+    "crop": "banana",
+    "question": "What are the main diseases affecting banana in Kerala?",
+    "answer": "The main diseases affecting banana in Kerala are Black Sigatoka, Cordana leaf spot, Panama disease, and Banana bunchy top virus.",
+    "malayalam_question": "കേരളത്തിലെ വാഴയെ ബാധിക്കുന്ന പ്രധാന രോഗങ്ങൾ എന്തൊക്കെയാണ്?",
+    "malayalam_answer": "ബ്ലാക്ക് സിഗറ്റോക്ക, കോർഡാന ഇലപ്പുള്ളി, പനാമ രോഗം, വാഴ ബഞ്ചി ടോപ്പ് വൈറസ് എന്നിവയാണ്.",
+    "season": "monsoon",
+    "priority": "high",
+    "source": "KAU Package of Practices 2024"
+  }
+]

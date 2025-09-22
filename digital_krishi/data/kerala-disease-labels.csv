@@ -1,0 +1,31 @@
+image_id,crop,disease,diagnosis,severity,confidence,stage,symptoms,location,date_captured
+IMG_001.jpg,Banana,Black Sigatoka,Infected,Moderate,0.89,Early,Black streaks on leaves,Thrissur,2024-07-15
+IMG_002.jpg,Banana,Healthy,Healthy,None,0.95,NA,Green healthy leaves,Ernakulam,2024-07-16
+IMG_003.jpg,Banana,Cordana Leaf Spot,Infected,Mild,0.82,Initial,Small brown spots,Kozhikode,2024-07-17
+IMG_004.jpg,Banana,Panama Disease,Infected,Severe,0.91,Advanced,Yellowing and wilting,Kannur,2024-07-18
+IMG_005.jpg,Rice,Brown Spot,Infected,Moderate,0.87,Middle,Brown oval spots,Palakkad,2024-08-10
+IMG_006.jpg,Rice,Healthy,Healthy,None,0.94,NA,Green leaves,Alappuzha,2024-08-11
+IMG_007.jpg,Rice,Leaf Blast,Infected,Severe,0.93,Late,Diamond shaped lesions,Thrissur,2024-08-12
+IMG_008.jpg,Rice,Bacterial Blight,Infected,High,0.88,Middle,Water soaked lesions,Ernakulam,2024-08-13
+IMG_009.jpg,Coconut,Bud Rot,Infected,Severe,0.92,Advanced,Central bud rotting,Thiruvananthapuram,2024-06-20
+IMG_010.jpg,Coconut,Healthy,Healthy,None,0.96,NA,Green fronds,Kollam,2024-06-21
+IMG_011.jpg,Coconut,Leaf Spot,Infected,Mild,0.84,Early,Circular spots on leaves,Pathanamthitta,2024-06-22
+IMG_012.jpg,Coconut,Root Wilt,Infected,Severe,0.90,Advanced,Yellowing of lower fronds,Alappuzha,2024-06-23
+IMG_013.jpg,Pepper,Anthracnose,Infected,Moderate,0.86,Middle,Dark sunken spots,Wayanad,2024-09-05
+IMG_014.jpg,Pepper,Healthy,Healthy,None,0.95,NA,Healthy green vines,Idukki,2024-09-06
+IMG_015.jpg,Pepper,Bacterial Wilt,Infected,High,0.89,Advanced,Wilting of shoots,Kozhikode,2024-09-07
+IMG_016.jpg,Pepper,Quick Wilt,Infected,Severe,0.93,Late,Sudden wilting,Kannur,2024-09-08
+IMG_017.jpg,Cardamom,Thrips Damage,Infected,Moderate,0.85,Middle,Silver streaks on leaves,Idukki,2024-10-01
+IMG_018.jpg,Cardamom,Healthy,Healthy,None,0.94,NA,Normal green plants,Wayanad,2024-10-02
+IMG_019.jpg,Cardamom,Capsule Rot,Infected,High,0.88,Advanced,Rotting of capsules,Idukki,2024-10-03
+IMG_020.jpg,Cardamom,Rhizome Rot,Infected,Severe,0.91,Late,Underground rhizome decay,Wayanad,2024-10-04
+IMG_021.jpg,Banana,Black Sigatoka,Infected,High,0.90,Advanced,Extensive black streaking,Malappuram,2024-11-10
+IMG_022.jpg,Rice,Sheath Rot,Infected,Moderate,0.83,Middle,Rotting of leaf sheath,Kottayam,2024-11-11
+IMG_023.jpg,Coconut,Leaf Blight,Infected,Mild,0.81,Early,Brown patches on leaves,Kasaragod,2024-11-12
+IMG_024.jpg,Pepper,Foot Rot,Infected,High,0.87,Advanced,Basal stem rot,Wayanad,2024-11-13
+IMG_025.jpg,Banana,Bunchy Top Virus,Infected,Severe,0.92,Advanced,Stunted bunchy growth,Thrissur,2024-11-14
+IMG_026.jpg,Rice,False Smut,Infected,Moderate,0.86,Middle,Green smut balls,Palakkad,2024-11-15
+IMG_027.jpg,Coconut,Stem Bleeding,Infected,High,0.89,Advanced,Reddish brown exudation,Thiruvananthapuram,2024-11-16
+IMG_028.jpg,Pepper,Phytophthora,Infected,Severe,0.91,Late,Water logged roots,Idukki,2024-11-17
+IMG_029.jpg,Cardamom,Leaf Blight,Infected,Mild,0.84,Early,Small brown spots,Wayanad,2024-11-18
+IMG_030.jpg,Banana,Nematode Damage,Infected,Moderate,0.88,Middle,Root galling visible,Ernakulam,2024-11-19

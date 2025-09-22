@@ -1,0 +1,29 @@
+year,district,crop,season,area_ha,production_tonnes,yield_tonnes_per_ha,remarks
+2022-23,Kozhikode,Coconut,Whole Year,114590.46,992000000,8656.92,Top producing district
+2022-23,Kannur,Coconut,Whole Year,82878.0,525000000,6334.6,Second highest producer
+2022-23,Thrissur,Coconut,Whole Year,67543.2,450000000,6665.8,Major coconut belt
+2022-23,Malappuram,Coconut,Whole Year,55432.1,380000000,6853.2,High yield area
+2022-23,State Total,Rice,Winter,70799.0,223239.0,3.153,Winter paddy production
+2022-23,State Total,Rice,Summer,69405.09,233010.76,3.356,Summer paddy production
+2022-23,State Total,Rice,Autumn,45238.5,142567.8,3.152,Autumn cultivation
+2022-23,State Total,Black Pepper,Whole Year,73731.81,27653.84,0.375,Spice crop
+2022-23,State Total,Arecanut,Whole Year,94553.0,98527.0,1.042,Traditional crop
+2022-23,State Total,Cardamom,Whole Year,18456.7,4521.3,0.245,Hill crop
+2022-23,Wayanad,Cardamom,Whole Year,8945.2,2156.8,0.241,Main cardamom district
+2022-23,Idukki,Cardamom,Whole Year,7834.5,1987.4,0.254,High altitude cultivation
+2022-23,State Total,Banana,Whole Year,45678.9,987654.2,21.63,Major fruit crop
+2022-23,Thrissur,Banana,Whole Year,12345.6,267891.0,21.7,Nendran variety dominant
+2022-23,Ernakulam,Banana,Whole Year,8976.4,194567.8,21.68,Commercial cultivation
+2022-23,State Total,Rubber,Whole Year,487653.2,523876.9,1.074,Plantation crop
+2022-23,Kottayam,Rubber,Whole Year,89765.4,96543.2,1.076,Traditional rubber area
+2022-23,State Total,Coffee,Whole Year,84567.3,59876.4,0.708,Arabica and Robusta
+2022-23,Wayanad,Coffee,Whole Year,45678.9,32456.7,0.711,Major coffee district
+2022-23,State Total,Tea,Whole Year,34567.8,45632.1,1.32,Hill stations
+2022-23,Idukki,Tea,Whole Year,23456.7,30987.6,1.321,Munnar region
+2021-22,State Total,Coconut,Whole Year,789654.2,5876543210,7441.2,Previous year data
+2021-22,State Total,Rice,All Seasons,185442.59,598817.56,3.23,Combined seasons
+2021-22,State Total,Black Pepper,Whole Year,75432.1,28976.5,0.384,Slight increase
+2020-21,State Total,Coconut,Whole Year,791245.6,5654321087,7145.8,COVID impact year
+2020-21,State Total,Rice,All Seasons,189765.4,612345.7,3.227,Pandemic year
+2019-20,State Total,Coconut,Whole Year,798765.4,5987654321,7497.2,Pre-pandemic
+2019-20,State Total,Rice,All Seasons,192345.6,634567.8,3.298,Normal production

@@ -1,0 +1,27 @@
+[
+    {
+      "id": 1,
+      "category": "Crop",
+      "crop": "Rice",
+      "season": "Kharif",
+      "question": "When should I plant rice in Kerala?",
+      "answer": "Rice is best planted at the onset of the southwest monsoon (June-July).",
+      "malayalam_question": "കേരളത്തില്‍ അരി എപ്പോള്‍ നട്ടുപിടിപ്പിക്കണം?",
+      "malayalam_answer": "ദക്ഷിണ പടിഞ്ഞാറന്‍ മണ്‍സൂണ്‍ ആരംഭിക്കുന്ന സമയത്ത് (ജൂണ്‍-ജൂലൈ) അരി നട്ടുപിടിപ്പിക്കുന്നത് ഉത്തമമാണ്.",
+      "priority": "high",
+      "source": "KAU Handbook 2025"
+    },
+    {
+      "id": 2,
+      "category": "Pest",
+      "crop": "Coconut",
+      "season": "Annual",
+      "question": "How to control rhinoceros beetle in coconut palms?",
+      "answer": "Apply neem cake in the crown region and release Oryctes rhinoceros virus (OrV).",
+      "malayalam_question": "തേന്പ്പനകളിലെ കൈതച്ചാഴി നിയന്ത്രിക്കാന്‍ എങ്ങനെ?",
+      "malayalam_answer": "കിരീടഭാഗത്ത് വേപ്പക്കുരു ചേർക്കുകയും Oryctes rhinoceros വൈറസ് (OrV) വിടുകയും ചെയ്യുക.",
+      "priority": "medium",
+      "source": "Package of Practices 2016"
+    }
+  ]
+  

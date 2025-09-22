@@ -1,0 +1,80 @@
+year,district,crop,area_cultivated_hectares,production_tons,yield_tons_per_hectare,season,variety,market_value_crores,growth_percentage
+2023-24,Thiruvananthapuram,Coconut,45672,385000,8.43,Whole Year,Tall Local,107.8,5.2
+2023-24,Kollam,Coconut,52341,445000,8.50,Whole Year,West Coast Tall,124.6,6.8
+2023-24,Pathanamthitta,Coconut,38921,322000,8.27,Whole Year,Chowghat Orange Dwarf,90.16,4.3
+2023-24,Alappuzha,Coconut,67834,578000,8.52,Whole Year,Tall Local,161.84,7.1
+2023-24,Kottayam,Coconut,71245,612000,8.59,Whole Year,Tall Local,171.36,8.2
+2023-24,Idukki,Coconut,23456,189000,8.06,Whole Year,Tall Local,52.92,3.8
+2023-24,Ernakulam,Coconut,58934,498000,8.45,Whole Year,Hybrid varieties,139.44,6.5
+2023-24,Thrissur,Coconut,89765,765000,8.52,Whole Year,Tall Local,214.2,9.1
+2023-24,Palakkad,Coconut,76543,645000,8.43,Whole Year,Tall Local,180.6,7.8
+2023-24,Malappuram,Coconut,67892,571000,8.41,Whole Year,Tall Local,159.88,6.9
+2023-24,Kozhikode,Coconut,98765,856000,8.67,Whole Year,Tall Local,239.68,10.2
+2023-24,Wayanad,Coconut,12345,98000,7.94,Whole Year,Tall Local,27.44,2.1
+2023-24,Kannur,Coconut,87654,742000,8.47,Whole Year,Tall Local,207.76,8.9
+2023-24,Kasaragod,Coconut,45678,378000,8.27,Whole Year,Tall Local,105.84,4.7
+2023-24,Palakkad,Rice,25432,87645,3.45,Virippu,Jyothi,30.76,12.3
+2023-24,Alappuzha,Rice,18876,65234,3.46,Virippu,Uma,22.83,11.8
+2023-24,Thrissur,Rice,15876,54987,3.46,Virippu,Ponni,19.24,10.9
+2023-24,Kottayam,Rice,12654,43156,3.41,Virippu,Uma,15.1,9.8
+2023-24,Kollam,Rice,9876,33234,3.36,Virippu,IR64,11.63,8.7
+2023-24,Ernakulam,Rice,8765,29876,3.41,Virippu,Jyothi,10.46,8.1
+2023-24,Palakkad,Rice,18765,63987,3.41,Mundakan,Jyothi,22.39,10.5
+2023-24,Alappuzha,Rice,14327,49234,3.44,Mundakan,Uma,17.23,9.8
+2023-24,Thrissur,Rice,11654,39876,3.42,Mundakan,Ponni,13.96,9.2
+2023-24,Kottayam,Rice,8976,30456,3.39,Mundakan,Uma,10.66,8.6
+2023-24,Idukki,Rice,4567,15432,3.38,Puncha,Red Rice,6.2,5.8
+2023-24,Palakkad,Rice,6789,23456,3.46,Puncha,Jyothi,9.41,7.2
+2023-24,Thrissur,Banana,18765,456789,24.34,Whole Year,Nendran,114.2,15.8
+2023-24,Ernakulam,Banana,12345,289765,23.47,Whole Year,Robusta,72.44,12.6
+2023-24,Kozhikode,Banana,9876,234567,23.76,Whole Year,Poovan,58.64,11.3
+2023-24,Malappuram,Banana,8765,198765,22.68,Whole Year,Red Banana,59.63,10.8
+2023-24,Palakkad,Banana,7654,189234,24.71,Whole Year,Nendran,47.31,9.9
+2023-24,Kannur,Banana,6543,156789,23.97,Whole Year,Robusta,39.2,8.7
+2023-24,Alappuzha,Banana,5432,132456,24.38,Whole Year,Nendran,33.11,8.1
+2023-24,Wayanad,Black Pepper,15456,5789,0.374,Whole Year,Karimunda,37.63,8.9
+2023-24,Idukki,Black Pepper,12765,4923,0.386,Whole Year,Panniyur-1,32.01,7.8
+2023-24,Kozhikode,Black Pepper,9876,3654,0.370,Whole Year,Karimunda,23.75,6.7
+2023-24,Kannur,Black Pepper,8765,3245,0.370,Whole Year,Subhakara,21.09,6.1
+2023-24,Kasaragod,Black Pepper,7654,2834,0.370,Whole Year,Karimunda,18.42,5.8
+2023-24,Thrissur,Black Pepper,6543,2456,0.375,Whole Year,Panniyur-1,15.96,5.2
+2023-24,Malappuram,Black Pepper,5432,2023,0.372,Whole Year,Karimunda,13.15,4.8
+2023-24,Idukki,Cardamom,8945,2167,0.242,Whole Year,Malabar,54.18,6.8
+2023-24,Wayanad,Cardamom,6834,1654,0.242,Whole Year,Mysore,41.35,5.9
+2023-24,Kozhikode,Cardamom,2456,594,0.242,Whole Year,Malabar,14.85,3.2
+2023-24,Kannur,Cardamom,1876,454,0.242,Whole Year,Mysore,11.35,2.8
+2023-24,Kottayam,Rubber,45678,52341,1.146,Whole Year,RRII 105,94.21,4.8
+2023-24,Kollam,Rubber,39876,45231,1.134,Whole Year,GT 1,81.42,4.3
+2023-24,Pathanamthitta,Rubber,34567,39234,1.135,Whole Year,RRIM 600,70.62,3.9
+2023-24,Ernakulam,Rubber,28765,32456,1.129,Whole Year,PB 217,58.42,3.5
+2023-24,Idukki,Rubber,23456,26789,1.142,Whole Year,RRII 105,48.22,3.1
+2023-24,Thrissur,Rubber,18765,21234,1.131,Whole Year,GT 1,38.22,2.8
+2023-24,Wayanad,Coffee,8976,6234,0.694,Whole Year,Arabica,21.82,5.6
+2023-24,Idukki,Coffee,7654,5321,0.695,Whole Year,Robusta,16.59,4.8
+2023-24,Kozhikode,Coffee,3456,2398,0.694,Whole Year,Arabica,8.39,3.2
+2023-24,Kannur,Coffee,2765,1923,0.695,Whole Year,Robusta,6.73,2.9
+2023-24,Idukki,Tea,12345,16234,1.315,Whole Year,Assam Jat,77.92,6.8
+2023-24,Wayanad,Tea,8976,11789,1.313,Whole Year,China Jat,56.68,5.2
+2023-24,Kozhikode,Tea,3456,4543,1.314,Whole Year,Assam Jat,21.81,3.8
+2023-24,Thiruvananthapuram,Vegetables,8765,23456,2.676,Whole Year,Mixed varieties,46.91,8.9
+2023-24,Ernakulam,Vegetables,7654,20123,2.628,Whole Year,Mixed varieties,40.25,8.2
+2023-24,Thrissur,Vegetables,6543,17234,2.634,Whole Year,Mixed varieties,34.47,7.8
+2023-24,Kozhikode,Vegetables,5432,14321,2.637,Whole Year,Mixed varieties,28.64,7.1
+2023-24,Palakkad,Vegetables,4321,11234,2.601,Whole Year,Mixed varieties,22.47,6.8
+2023-24,Kottayam,Vegetables,3876,10123,2.612,Whole Year,Mixed varieties,20.25,6.3
+2023-24,Kollam,Vegetables,3456,8976,2.598,Whole Year,Mixed varieties,17.95,5.9
+2023-24,Malappuram,Vegetables,3234,8432,2.608,Whole Year,Mixed varieties,16.86,5.7
+2024-25,Thiruvananthapuram,Coconut,46234,398000,8.61,Whole Year,Tall Local,111.44,3.4
+2024-25,Kollam,Coconut,53012,461000,8.70,Whole Year,West Coast Tall,129.08,3.6
+2024-25,Pathanamthitta,Coconut,39456,334000,8.47,Whole Year,Chowghat Orange Dwarf,93.52,3.7
+2024-25,Alappuzha,Coconut,68756,598000,8.70,Whole Year,Tall Local,167.44,3.5
+2024-25,Kottayam,Coconut,72234,634000,8.78,Whole Year,Tall Local,177.52,3.6
+2024-25,Idukki,Coconut,23876,196000,8.21,Whole Year,Tall Local,54.88,3.7
+2024-25,Ernakulam,Coconut,59786,516000,8.63,Whole Year,Hybrid varieties,144.48,3.6
+2024-25,Thrissur,Coconut,91023,792000,8.70,Whole Year,Tall Local,221.76,3.5
+2024-25,Palakkad,Coconut,77654,668000,8.61,Whole Year,Tall Local,187.04,3.6
+2024-25,Malappuram,Coconut,68934,591000,8.58,Whole Year,Tall Local,165.48,3.5
+2024-25,Kozhikode,Coconut,100234,886000,8.84,Whole Year,Tall Local,248.08,3.5
+2024-25,Wayanad,Coconut,12543,102000,8.13,Whole Year,Tall Local,28.56,4.1
+2024-25,Kannur,Coconut,89012,768000,8.63,Whole Year,Tall Local,215.04,3.5
+2024-25,Kasaragod,Coconut,46432,392000,8.44,Whole Year,Tall Local,109.76,3.7

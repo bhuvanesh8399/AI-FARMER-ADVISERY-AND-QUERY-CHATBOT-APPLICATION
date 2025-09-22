@@ -1,0 +1,102 @@
+{
+  "generated_at": "2025-09-21T17:01:09.923462Z",
+  "file_count": 24,
+  "files": [
+    {
+      "filename": "IMD Kerala Agricultural Advisory",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "KAU Crop Calendar",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "KAU Handbook 2025",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "KAU Package of Practices 2024",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Kerala ADFW Annual Plan 2024-25",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Kerala Coconut Development Board",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Kerala Organic Farming Mission",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Kerala Soil Survey Organization",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Kerala Spices Development Agency",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Kerala Water Resources Department",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Package of Practices 2016",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "Spices Board India",
+      "raw_chunks": 1
+    },
+    {
+      "filename": "data\\AGRICULTURAL-STATISTICS-2023.pdf",
+      "raw_chunks": 464
+    },
+    {
+      "filename": "data\\ER 2023 Volume 2 English.pdf",
+      "raw_chunks": 490
+    },
+    {
+      "filename": "data\\english_newly_released_crop_varieties_2019_-_final.pdf",
+      "raw_chunks": 20
+    },
+    {
+      "filename": "data\\kauhandbook_2025.pdf",
+      "raw_chunks": 58
+    },
+    {
+      "filename": "kerala-crop-diseases-expanded.csv",
+      "raw_chunks": 30
+    },
+    {
+      "filename": "kerala-crop-diseases.csv",
+      "raw_chunks": 3
+    },
+    {
+      "filename": "kerala-crop-production-expanded.csv",
+      "raw_chunks": 79
+    },
+    {
+      "filename": "kerala-crop-production.csv",
+      "raw_chunks": 28
+    },
+    {
+      "filename": "kerala-disease-labels.csv",
+      "raw_chunks": 30
+    },
+    {
+      "filename": "kerala-govt-schemes-expanded.csv",
+      "raw_chunks": 20
+    },
+    {
+      "filename": "kerala-govt-schemes.csv",
+      "raw_chunks": 20
+    },
+    {
+      "filename": "kerala-weather-crop-advisory.csv",
+      "raw_chunks": 15
+    }
+  ]
+}
